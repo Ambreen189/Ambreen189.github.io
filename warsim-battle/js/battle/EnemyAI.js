@@ -1,0 +1,1 @@
+export class EnemyAI{chooseAttack(){return Math.floor(Math.random()*3)+1}}

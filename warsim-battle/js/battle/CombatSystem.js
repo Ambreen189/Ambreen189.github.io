@@ -1,0 +1,1 @@
+export class CombatSystem{attack(attacker,weapon,defender,protection,choice){const raw=weapon.strike(attacker,choice);if(raw===0)return {hit:false,damage:0,raw:0};const damage=protection.absorb(raw);defender.takeDamage(damage);return {hit:true,damage,raw}}}

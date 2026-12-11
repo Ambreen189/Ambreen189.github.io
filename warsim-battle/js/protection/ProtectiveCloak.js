@@ -1,0 +1,1 @@
+import {MagicalProtection} from "./MagicalProtection.js"; export class ProtectiveCloak extends MagicalProtection{constructor(){super("Protective Cloak",30,20,"Light protection that keeps you agile.","♧")}}

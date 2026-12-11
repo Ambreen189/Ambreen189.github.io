@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b18">
+  <title>Hogwarts Battle | A Magical Duel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Hogwarts Battle home"><span class="brand-mark">✦</span><span>WIZARDING <b>DUEL</b></span></a>
+    <div class="top-actions">
+      <button class="music-button" id="musicToggle" type="button" aria-label="Turn background music on" aria-pressed="false" title="Toggle magical background music"><span class="music-symbol" aria-hidden="true">♫</span><span class="music-copy"><strong id="musicLabel">Music off</strong><small id="musicHint">Ambient soundtrack</small></span><span class="music-indicator" aria-hidden="true"></span></button>
+      <span class="edition">FANTASY BATTLE EXPERIENCE</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" id="welcomeScreen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> THE MAGIC AWAKENS</p>
+          <h1>THE LAST<br><em>WIZARD</em> DUEL</h1>
+          <p class="hero-description">Choose your wizard. Master your magic. Enter the arena and prove your strength in a battle of spells, strategy, and courage.</p>
+          <button class="primary-button" id="startButton">BEGIN YOUR JOURNEY <span>↗</span></button>
+          <div class="hero-footnote"><span class="small-star">✧</span> A turn-based magical combat adventure</div>
+        </div>
+        <div class="hero-art" aria-label="Fantasy magical castle illustration">
+          <div class="moon"></div><div class="castle castle-back"></div><div class="castle castle-front"></div>
+          <div class="wizard-silhouette"><div class="wizard-hat"></div><div class="wizard-cloak"></div><div class="staff"></div></div>
+          <div class="magic-orb orb-a"></div><div class="magic-orb orb-b"></div><div class="magic-orb orb-c"></div>
+          <div class="art-caption">THE ANCIENT ARENA <span>EST. 1420</span></div>
+        </div>
+      </div>
+      <div class="feature-strip"><div><span>01</span> CHOOSE YOUR WIZARD</div><div><span>02</span> SELECT YOUR MAGIC</div><div><span>03</span> FIGHT FOR GLORY</div></div>
+    </section>
+
+    <section class="screen selection-screen" id="wizardScreen">
+      <div class="section-heading"><p class="eyebrow">CHAPTER I · YOUR DESTINY</p><h2>Choose Your <em>Wizard</em></h2><p>Every wizard has a different balance of health, strength, and dexterity.</p></div>
+      <div class="choice-grid wizard-grid" id="wizardChoices"></div>
+      <div class="selection-footer"><span id="wizardHint">Select a wizard to continue.</span><button class="primary-button" id="wizardContinue" disabled>CONTINUE <span>→</span></button></div>
+    </section>
+
+    <section class="screen selection-screen" id="weaponScreen">
+      <div class="section-heading"><p class="eyebrow">CHAPTER II · YOUR POWER</p><h2>Choose Your <em>Weapon</em></h2><p>Your weapon determines your damage, dexterity cost, and attack style.</p></div>
+      <div class="choice-grid" id="weaponChoices"></div>
+      <div class="selection-footer"><span id="weaponHint">Select a weapon to continue.</span><button class="primary-button" id="weaponContinue" disabled>CONTINUE <span>→</span></button></div>
+    </section>
+
+    <section class="screen selection-screen" id="protectionScreen">
+      <div class="section-heading"><p class="eyebrow">CHAPTER III · YOUR DEFENCE</p><h2>Choose Your <em>Protection</em></h2><p>Defend yourself against incoming magical attacks.</p></div>
+      <div class="choice-grid" id="protectionChoices"></div>
+      <div class="selection-footer"><span id="protectionHint">Select your protection to enter the arena.</span><button class="primary-button" id="protectionContinue" disabled>ENTER THE ARENA <span>→</span></button></div>
+    </section>
+
+    <section class="screen battle-screen" id="battleScreen">
+      <div class="battle-heading"><div><p class="eyebrow">THE ANCIENT ARENA</p><h2>THE <em>DUEL</em></h2></div><div class="round-pill">ROUND <b id="roundNumber">1</b></div></div>
+      <div class="arena">
+        <div class="arena-sky"></div><div class="arena-floor"></div>
+        <div class="combatant player-combatant" id="playerCombatant">
+          <div class="combatant-aura"></div><div class="combatant-figure player-figure"><div class="figure-head"></div><div class="figure-hat"></div><div class="figure-body"></div><div class="figure-arm"></div></div>
+          <div class="combatant-label"><span class="side-label">YOUR WIZARD</span><h3 id="playerName">Wizard</h3><div class="health-track"><div class="health-fill" id="playerHealthBar"></div></div><div class="stat-line"><span>HEALTH</span><b id="playerHealthText">100 / 100</b></div><div class="shield-line">◇ <span id="playerProtectionText">Protection 30</span></div>
+          </div>
+        </div>
+        <div class="versus">VS</div>
+        <div class="combatant enemy-combatant" id="enemyCombatant">
+          <div class="combatant-aura enemy-aura"></div><div class="combatant-figure enemy-figure"><div class="figure-head"></div><div class="figure-hat"></div><div class="figure-body"></div><div class="figure-arm"></div></div>
+          <div class="combatant-label"><span class="side-label">YOUR OPPONENT</span><h3 id="enemyName">Enemy</h3><div class="health-track"><div class="health-fill enemy-health-fill" id="enemyHealthBar"></div></div><div class="stat-line"><span>HEALTH</span><b id="enemyHealthText">100 / 100</b></div><div class="shield-line">◇ <span id="enemyProtectionText">Protection 30</span></div>
+          </div>
+        </div>
+        <div class="spell-layer" id="spellLayer"></div>
+        <div class="impact-text" id="impactText"></div>
+      </div>
+      <div class="battle-bottom">
+        <div class="battle-controls"><div class="control-title"><span class="eyebrow">YOUR TURN</span><h3>Choose an <em>Attack</em></h3></div><div class="attack-buttons"><button class="attack-button" data-attack="1"><span>Ⅰ</span><b>Quick Strike</b><small>Fast · Lower risk</small></button><button class="attack-button" data-attack="2"><span>Ⅱ</span><b>Focused Spell</b><small>Balanced · Standard</small></button><button class="attack-button" data-attack="3"><span>Ⅲ</span><b>Power Surge</b><small>Powerful · Higher risk</small></button></div><p class="turn-message" id="turnMessage">Choose your attack to begin.</p></div>
+        <aside class="battle-log"><div class="log-title">BATTLE CHRONICLE <span>✧</span></div><div id="battleLog" class="log-entries"><p>The duel is about to begin...</p></div></aside>
+      </div>
+      <div class="battle-actions"><button class="text-button" id="restartBattle">↻ Restart duel</button><button class="text-button" id="newCharacter">Change character</button></div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen">
+      <div class="result-symbol" id="resultSymbol">✦</div><p class="eyebrow">THE DUEL HAS ENDED</p><h2 id="resultTitle">VICTORY</h2><p id="resultMessage">Your magic has prevailed.</p>
+      <div class="result-stats"><div><span>ROUNDS</span><b id="resultRounds">0</b></div><div><span>YOUR WIZARD</span><b id="resultWizard">—</b></div><div><span>OPPONENT</span><b id="resultEnemy">—</b></div></div>
+      <button class="primary-button" id="playAgainButton">PLAY AGAIN <span>↗</span></button>
+      <button class="text-button" id="homeButton">Return to title</button>
+    </section>
+  </main>
+  <footer class="site-footer"><span>WIZARDING DUEL</span><span>MAGIC · STRATEGY · COURAGE</span><span>© 2026</span></footer>
+</body>
+</html>

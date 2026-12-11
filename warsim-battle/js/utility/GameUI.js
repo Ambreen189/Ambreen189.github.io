@@ -1,0 +1,1 @@
+export function showScreen(id){document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));document.getElementById(id).classList.add("active")}export function addLog(message){const log=document.getElementById("battleLog");const p=document.createElement("p");p.textContent=message;log.prepend(p)}

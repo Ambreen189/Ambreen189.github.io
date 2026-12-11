@@ -1,0 +1,1 @@
+export function isValidChoice(value,min,max){return Number.isInteger(value)&&value>=min&&value<=max}

@@ -1,0 +1,1 @@
+import {MagicalProtection} from "./MagicalProtection.js"; export class EnchantedRobe extends MagicalProtection{constructor(){super("Enchanted Robe",50,30,"A balanced layer of magical defence.","♜")}}

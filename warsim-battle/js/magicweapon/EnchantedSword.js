@@ -1,0 +1,1 @@
+import {MagicWeapon} from "./MagicWeapon.js"; export class EnchantedSword extends MagicWeapon{constructor(){super("Enchanted Sword",50,20,"A swift blade for precise strikes.","⚔")}}

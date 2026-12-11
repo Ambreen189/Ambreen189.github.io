@@ -1,0 +1,1 @@
+import {MagicWeapon} from "./MagicWeapon.js"; export class MagicWand extends MagicWeapon{constructor(){super("Magic Wand",110,50,"Unleashes high-impact magic at a greater cost.","✦")}}

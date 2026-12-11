@@ -1,0 +1,1 @@
+export const WIZARDS=["Harry","Hermione","Draco"];export const WEAPONS=["Enchanted Sword","Magic Staff","Magic Wand"];export const PROTECTIONS=["Protective Cloak","Enchanted Robe","Magical Shield"];

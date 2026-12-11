@@ -1,0 +1,1 @@
+import {MagicWeapon} from "./MagicWeapon.js"; export class MagicStaff extends MagicWeapon{constructor(){super("Magic Staff",70,30,"Channels focused energy into powerful spells.","♆")}}

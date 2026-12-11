@@ -1,0 +1,1 @@
+import {Wizard} from "./Wizard.js"; export class Hermione extends Wizard{constructor(){super("Hermione",285,205,38,"A brilliant witch with exceptional strength and health.", "✧")}}

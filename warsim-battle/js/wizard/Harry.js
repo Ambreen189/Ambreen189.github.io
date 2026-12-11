@@ -1,0 +1,1 @@
+import {Wizard} from "./Wizard.js"; export class Harry extends Wizard{constructor(){super("Harry",125,88,62,"A brave and balanced duelist.", "⚡")}}

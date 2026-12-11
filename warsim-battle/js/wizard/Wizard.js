@@ -1,0 +1,1 @@
+export class Wizard{constructor(name,health,strength,dexterity,description,icon){this.name=name;this.maxHealth=health;this.health=health;this.strength=strength;this.dexterity=dexterity;this.description=description;this.icon=icon}takeDamage(amount){this.health=Math.max(0,this.health-amount)}reset(){this.health=this.maxHealth}}

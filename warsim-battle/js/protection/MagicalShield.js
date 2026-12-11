@@ -1,0 +1,1 @@
+import {MagicalProtection} from "./MagicalProtection.js"; export class MagicalShield extends MagicalProtection{constructor(){super("Magical Shield",70,40,"Strong protection against heavy attacks.","⬡")}}
